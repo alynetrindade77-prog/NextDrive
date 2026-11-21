@@ -192,17 +192,11 @@ function calcularRevenda(carro) {
     return valorPorTempo * (1 - ajusteKm);
 }
 
-document.getElementById("km-mes").addEventListener("input", function() {
-    mostrarCarros(listaAtual);
-});
+document.getElementById("km-mes").addEventListener("input", atualizarTudo);
 
-document.getElementById("preco-litro").addEventListener("input", function() {
-    mostrarCarros(listaAtual);
-}); 
+document.getElementById("preco-litro").addEventListener("input", atualizarTudo); 
 
-document.getElementById("tipo-uso").addEventListener("change", function () {
-    mostrarCarros(listaAtual);
-});
+document.getElementById("tipo-uso").addEventListener("change", atualizarTudo);
 
 document.getElementById("ordenar").addEventListener("change", function() {
     mostrarCarros(listaAtual);
@@ -235,6 +229,9 @@ function aplicarFiltros() {
 
 document.getElementById("busca").addEventListener("input", aplicarFiltros);
 
-document.getElementById("anos-uso").addEventListener("input", function  (){
-    mostrarCarros(listaAtual)
-});
+document.getElementById("anos-uso").addEventListener("input", atualizarTudo);
+
+function atualizarTudo(){
+    mostrarCarros(listaAtual);
+    mostrarComparacao();
+}
