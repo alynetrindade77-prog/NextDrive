@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextDrive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./ND.css">
+</head>
+<body>
+    <h1>Qual carro você procura?</h1>
+    <div class="controles">
+        <select id="filtro-marca">
+            <option value="todas">Todas as marcas</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Volkswagen">Volkswagen</option>
+            <option value="BMW">BMW</option>
+            <option value="Honda">Honda</option>
+        </select>
+
+        <label>km por mês:
+            <input type="number" id="km-mes" value="1000">
+        </label>
+        <label>Preço do litro (R$):
+            <input type="number" id="preco-litro" value="6" step="0.01">
+        </label>
+
+        <label>Tipo de uso:
+            <select id="tipo-uso">
+                <option value="cidade">Cidade</option>
+                <option value="estrada">Estrada</option>
+                <option value="misto">Misto</option>
+            </select>
+        </label>
+
+        <label>Ordenar por:
+            <select id="ordenar">
+                <option value="padrao">Padrão</option>
+                <option value="menor-preco">Menor Preço</option>
+                <option value="maior-preco">Maior Preço</option>
+                <option value="economico">Mais Econômico</option>
+                <option value="rapido">Mais Rápido</option>
+            </select>
+        </label>
+
+        <label>Faixa de preço:
+            <select id="filtro-preco">
+                <option value="todas">Todas</option>
+                <option value="ate100">Até R$ 100.000</option>
+                <option value="100a110">R$ 100.000 - R$ 110.000</option>
+                <option value="acima110">Acima de R$ 110.000</option>
+            </select>
+        </label>
+        <input type="text" id="busca" placeholder="Buscar modelo...">
+        <label>Anos de uso:
+            <input type="number" id="anos-uso" value="3" min="1"
+            max="10">
+        </label>
+    </div>
+    <p id="contador"></p>
+    <div id="comparador"></div>
+    <div id="lista-carros"></div>
+
+    <script src="./ND.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--fundo);
+  margin: 0;
+  padding: 20px;
+  color: var(--texto);
+}
+
+h1 {
+    text-align: center;
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+}
+
+#lista-carros {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--card);    
+    border: 1px solid var(--destaque);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+:root {
+    --fundo: #0f1117;
+    --card: #1a1d27;
+    --texto: #e8eaf0;
+    --texto-suave: #9aa0b0;
+    --destaque: #e63946;
+    --preco: #2ecc71;
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.preco {
+    color: var(--preco);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.detalhe {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.card:hover {
+    border-color: var(--destaque);
+}
+
+.controles {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+select, input {
+    background-color: var(--card);
+    color: var(--texto);
+    border: 1px solid #2a2e3b;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+label {
+    color: var(--texto-suave);
+}
+
+.btn-video {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 14px;
+    background-color: var(--destaque);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.btn-video:hover {
+    background-color: #c1121f;
+}
+
+.banner {
+    height: 120px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+}
+
+.marca-toyota {
+    background: linear-gradient(135deg, #eb0a1e, #7a0510);
+}
+.marca-honda {
+    background: linear-gradient(135deg, #cc0000, #4a0000);  
+}
+.marca-volkswagen {
+    background: linear-gradient(135deg, #001e50, #00b0f0);
+}
+.marca-bmw {
+    background: linear-gradient(135deg, #0066b1, #1c1c1c);
+}
+
+.vazio {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--texto-suave);
+    padding: 40px 0;
+}
+.revenda {
+    color: var(--texto);
+}
+
+.perda {
+    color: var(--destaque); 
+    font-weight: bold;
+}
+
+.total {
+    color: var(--preco);
+    font-weight: bold;
+}
+
+.tabela {
+    margin: 0 auto 24px;
+    border-collapse: collapse;
+    background-color: var(--card);
+}
+
+.tabela th, .tabela td {
+    padding: 10px 16px;
+    border: 1px solid #2a2e3b;
+    text-align: center;
+}
+
+.tabela th {
+    color: var(--destaque);
+    font-family: "Montserrat", sans-serif;
+}
