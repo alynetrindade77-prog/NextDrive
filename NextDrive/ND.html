@@ -10,6 +10,15 @@
     <link rel="stylesheet" href="./ND.css">
 </head>
 <body>
+    <nav class="navbar">
+       <span class="logo">NextDrive</span>
+       <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#veiculos">Veículos</a>
+        <a href="#comparador">Comparar</a>
+        <button id="btn-tema">Alterar tema</button>
+       </div>
+    </nav>
     <h1>Qual carro você procura?</h1>
     <div class="controles">
         <select id="filtro-marca">
@@ -58,6 +67,7 @@
             <input type="number" id="anos-uso" value="3" min="1"
             max="10">
         </label>
+        
     </div>
     <p id="contador"></p>
     <div id="comparador"></div>
