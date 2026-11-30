@@ -256,3 +256,9 @@ document.getElementById("btn-tema").addEventListener("click", function() {
     html.setAttribute("data-theme", novo);
     localStorage.setItem("tema", novo);
 })
+
+const painel = document.getElementById("painel");
+
+document.getElementById("btn-menu").addEventListener("click", function () {
+    painel.classList.toggle("aberto");
+});
