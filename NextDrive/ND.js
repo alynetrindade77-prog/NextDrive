@@ -90,14 +90,37 @@ function mostrarCarros(listaDeCarros) {
             const revenda = calcularRevenda(carro);
             const perda = carro.preco - revenda;
             const gastoTotal = calcularGasto(carro) * 12 * anos + perda;
-            card.innerHTML = `<div class="banner marca-${carro.marca.toLowerCase()}">${carro.marca}</div><h2>${carro.marca} ${carro.modelo} (${carro.ano})</h2><p class="detalhe"> ${carro.versao}</p><p class="preco">Preço: R$ ${carro.preco.toLocaleString()}</P><p class="detalhe">Consumo em Cidade: ${carro.consumoCidade}km/l</p><p class="detalhe">Consumo em Estrada: ${carro.consumoEstrada}km/l</p><p class="detalhe">Velocidade Máxima: ${carro.velocidadeMax}km/h</p><p class="detalhe">Itens Internos: ${carro.itensInternos.join(", ")}</p><p class="gasto">Gasto estimado: R$ ${calcularGasto(carro).toFixed(2)} por mês</p><p class="Revenda">Revenda estimada: R$ ${calcularRevenda(carro).toLocaleString("pt-BR", 
-                { maximumFractionDigits: 0 })}</p><p class="perda">Perda de valor: R$ ${perda.toLocaleString("pt-BR", { maximumFractionDigits: 0})}</p>
-                <p class="total">Custo total em ${anos} anos: R$ ${gastoTotal.toLocaleString("pt-BR", {maximumFractionDigits: 0})}</p>
-                <button class="btn-fav">${favoritos.includes(carro.modelo) ? "❤️" : "🤍"}</button> 
-                <label class="comparar"><input type="checkbox"
-                ${selecionados.includes(carro.modelo) ? "checked" : ""}>Comparar</label>
-                <a class="btn-video" href="${linkVideos}" target="_blank">Ver vídeos no Youtube</a>
-                <a class="btn-video" href="${linkConsumo}" target="_blank">Ver consumo no Youtube</a>`;
+            card.innerHTML = `<div class="card-topo marca-${carro.marca.toLowerCase()}">
+                                <span class="card-marca">${carro.marca}</span>
+                                <button class="btn-fav">${favoritos.includes(carro.modelo) ? "♥" : "♡"}</button>
+                              </div>
+
+                              <div class="card-corpo">
+                                <h2>${carro.modelo} <small>${carro.ano}</small></h2>
+                                <p class="detalhe">${carro.versao}</p>
+                                <p class="preco">R$ ${carro.preco.toLocaleString("pt-BR")}</p>
+
+                                <div class="stats">
+                                  <div><span>Cidade</span><strong>${carro.consumoCidade} km/l</strong></div>
+                                  <div><span>Velocidade</span><strong>${carro.velocidadeMax} km/h</strong></div>
+                                  <div><span>Gasto/mês</span><strong>R$ ${calcularGasto(carro).toFixed(0)}</strong></div>
+                                </div>
+
+                                <details>
+                                  <summary>Mais detalhes</summary>
+                                  <p class="detalhe">Consumo na estrada: ${carro.consumoEstrada} km/l</p>
+                                  <p class="detalhe">Revenda em ${anos} anos: R$ ${revenda.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}</p>
+                                  <p class="perda">Perda de valor: R$ ${perda.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}</p>
+                                  <p class="total">Custo total em ${anos} anos: R$ ${gastoTotal.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}</p>
+                                  <p class="detalhe">Itens: ${carro.itensInternos.join(", ")}</p>
+                                </details>
+                              </div>
+
+                              <div class="card-rodape">
+                                  <label class="comparar"><input type="checkbox" ${selecionados.includes(carro.modelo) ? "checked" : ""}> Comparar</label>
+                                  <a class="btn-video" href="${linkVideos}" target="_blank">Vídeos</a>
+                                  <a class="btn-video" href="${linkConsumo}" target="_blank">Consumo</a>
+                              </div>`;
             const botaoFav = card.querySelector(".btn-fav");
             botaoFav.addEventListener("click", function () {
                 if (favoritos.includes(carro.modelo)) {
